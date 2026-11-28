@@ -1,0 +1,151 @@
+name: Build and verify Windows review download
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/windows-review.yml'
+      - 'packaging/**'
+      - 'backend/**'
+      - 'frontend/**'
+      - 'requirements.lock.txt'
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUTF8: '1'
+  PYTHONIOENCODING: 'utf-8'
+
+concurrency:
+  group: windows-review-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.14.6'
+          architecture: x64
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '25.6.0'
+      - name: Install the existing locked application dependencies
+        run: python -m pip install --require-hashes -r requirements.lock.txt
+      - name: Install packaging tools separately
+        run: python -m pip install -r packaging/requirements-build.txt
+      - name: Build compiled interface and standalone executable
+        run: python packaging/build_review.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: native-windows-review
+          path: build/review/
+          if-no-files-found: error
+          retention-days: 1
+
+  verify:
+    needs: build
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: native-windows-review
+          path: review-download
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.14.6'
+          architecture: x64
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '25.6.0'
+      # Only the browser verification tool is installed here. No Python
+      # application libraries or virtual environment are installed in this job.
+      - name: Install browser verification dependencies
+        run: npm.cmd ci --prefix frontend
+      - name: Install Chromium for the actual UI check
+        run: ./frontend/node_modules/.bin/playwright.cmd install chromium
+      - name: Verify the downloaded executable outside the checkout
+        run: >-
+          python packaging/verify_review.py
+          --exe review-download/GhostShift.exe
+          --output review-verification
+          --browser-script packaging/verify_browser.mjs
+      - name: Write verification summary
+        shell: pwsh
+        run: |
+          $report = Get-Content review-verification/verification.json -Raw | ConvertFrom-Json
+          if ($report.status -ne 'passed' -or $report.platform -ne 'win32' -or $report.source_preflight) {
+            throw 'The Windows executable has not passed verification.'
+          }
+          "## Windows executable checks passed" >> $env:GITHUB_STEP_SUMMARY
+          "Source: $($report.build.commit)" >> $env:GITHUB_STEP_SUMMARY
+          "SHA256: $($report.executable_sha256)" >> $env:GITHUB_STEP_SUMMARY
+          foreach ($check in $report.checks) { "- $check" >> $env:GITHUB_STEP_SUMMARY }
+          "Owner double-click and Windows security-policy review remain required." >> $env:GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: windows-review-verification
+          path: review-verification/
+          if-no-files-found: warn
+          retention-days: 1
+
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: native-windows-review
+          path: review-download
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: windows-review-verification
+          path: review-verification
+      - name: Publish only the exact verified executable
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SOURCE_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          p=Path('review-download/GhostShift.exe')
+          digest=hashlib.file_digest(p.open('rb'),'sha256').hexdigest()
+          report=json.loads(Path('review-verification/verification.json').read_text())
+          assert report['status']=='passed' and report['platform']=='win32'
+          assert not report['source_preflight']
+          assert report['build']['commit']==os.environ['SOURCE_SHA']
+          assert report['executable_sha256']==digest
+          assert Path('review-download/SHA256SUMS.txt').read_text().split()[0]==digest
+          notes='Windows review executable, including Python and libraries.\n\n'
+          notes+='Download GhostShift.exe and read REVIEW_GUIDE.md. No hosting account is required.\n\n'
+          notes+='Automated Windows checks passed for this exact SHA256: '+digest+'\n\n'
+          notes+='Source commit: '+os.environ['SOURCE_SHA']+'\n\n'
+          notes+='The owner still needs to confirm the public download opens normally on their Windows computer. This is a review prerelease, not a claim of final owner acceptance or universal Windows compatibility.\n\n'
+          notes+='Checks:\n'+''.join('- '+x+'\n' for x in report['checks'])
+          Path('release-notes.md').write_text(notes)
+          PY
+          tag="windows-review-${SOURCE_SHA:0:12}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "This source revision already has its review release."
+            exit 0
+          fi
+          gh release create "$tag" --target "$SOURCE_SHA" --prerelease \
+            --title "GhostShift Windows review build" --notes-file release-notes.md \
+            review-download/GhostShift.exe review-download/SHA256SUMS.txt \
+            review-download/REVIEW_GUIDE.md review-download/THIRD_PARTY_LICENSES.txt \
+            review-verification/verification.json

@@ -2,6 +2,22 @@
 
 A haunted warehouse simulator built for Kiroween 2026. Plan a 5,000-package shift, watch packages move through inspection and correction, and compare targets and forecasts with simulated results.
 
+## Windows review download
+
+The Windows packaging workflow builds a self-contained `GhostShift.exe`, verifies
+it on a separate Windows runner, and publishes a review prerelease only after the
+executable and browser workflow pass. Downloads, checksums and verification reports
+appear under [GitHub Releases](https://github.com/ARenvision/GhostShift/releases)
+when that workflow succeeds. See [the review guide](packaging/REVIEW_GUIDE.md).
+
+The packaged app includes Python and its dependencies. It opens the interface in
+your browser and keeps a local launcher window running. It uses its own
+`%LOCALAPPDATA%\GhostShiftReview` database, including six clearly labeled sample
+simulation runs on first launch, rather than the developer's database. It is a
+Windows download, not an online browser-only app. The owner must still confirm the
+public download launches normally on their Windows computer before final judge
+readiness is recorded.
+
 ## Features
 
 - Warehouse view with planning, live playback, pause/resume and completion.
@@ -18,7 +34,7 @@ From the cloned repository root in PowerShell:
 
 ~~~powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.lock.txt
+.\.venv\Scripts\python.exe -m pip install --require-hashes -r requirements.lock.txt
 Set-Location frontend
 npm.cmd ci
 npm.cmd run build

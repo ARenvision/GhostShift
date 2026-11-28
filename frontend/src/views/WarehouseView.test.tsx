@@ -302,12 +302,12 @@ describe("Workspace access on Warehouse", () => {
     expect(toggle.getAttribute("aria-expanded")).toBe("false");
     fireEvent.click(toggle);
     const panel = await screen.findByRole("complementary", { name: "Start fresh and restore" });
-    const fresh = await within(panel).findByRole("button", { name: "Start fresh", exact: true });
+    const fresh = await within(panel).findByRole("button", { name: "Start fresh" });
     await waitFor(() => expect((fresh as HTMLButtonElement).disabled).toBe(false));
     fireEvent.click(fresh);
     const confirmation = await within(panel).findByRole("group", { name: "Confirm workspace change" });
     expect(confirmation.textContent).toContain("archived first");
-    fireEvent.click(within(confirmation).getByRole("button", { name: "Cancel", exact: true }));
+    fireEvent.click(within(confirmation).getByRole("button", { name: "Cancel" }));
     fireEvent.click(within(panel).getByRole("button", { name: "Close workspace controls" }));
     expect(screen.queryByRole("complementary", { name: "Start fresh and restore" })).toBeNull();
     expect(calls.every(c => c.startsWith("GET "))).toBe(true);
@@ -326,7 +326,7 @@ describe("Workspace access on Warehouse", () => {
     renderWarehouse();
     fireEvent.click(await screen.findByRole("button", { name: "Start fresh / Restore" }));
     await screen.findByText(/must first finish or be cancelled/);
-    expect((screen.getByRole("button", { name: "Start fresh", exact: true }) as HTMLButtonElement).disabled).toBe(true);
+    expect((screen.getByRole("button", { name: "Start fresh" }) as HTMLButtonElement).disabled).toBe(true);
     expect(calls.every(c => c.startsWith("GET "))).toBe(true);
   });
 
@@ -341,10 +341,10 @@ describe("Workspace access on Warehouse", () => {
       return previous(input, init);
     });
     render(qcWrap(<MemoryRouter initialEntries={["/warehouse"]}><AppRoutes /></MemoryRouter>));
-    fireEvent.click(await screen.findByRole("button", { name: "Plan a shift", exact: true }));
+    fireEvent.click(await screen.findByRole("button", { name: "Plan a shift" }));
     fireEvent.change(screen.getByRole("textbox", { name: "Draft target" }), { target: { value: "77" } });
     fireEvent.click(screen.getByRole("button", { name: "Start fresh / Restore" }));
-    const fresh = await screen.findByRole("button", { name: "Start fresh", exact: true });
+    const fresh = await screen.findByRole("button", { name: "Start fresh" });
     await waitFor(() => expect((fresh as HTMLButtonElement).disabled).toBe(false));
     fireEvent.click(fresh);
     fireEvent.click(await screen.findByRole("button", { name: "Confirm start fresh" }));

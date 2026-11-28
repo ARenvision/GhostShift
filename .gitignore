@@ -6,6 +6,11 @@ frontend/test-results/
 frontend/e2e/screenshots/
 __pycache__/
 *.pyc
+
+# Standalone review build outputs
+/build/
+/frontend/node_modules
+/install-windows-review.cjs
 .pytest_cache/
 .hypothesis/
 .mypy_cache/
