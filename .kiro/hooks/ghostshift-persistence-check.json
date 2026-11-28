@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "GhostShift persistence and services check",
+      "trigger": "PostFileSave",
+      "matcher": "backend[/\\\\]ghostshift[/\\\\](persistence|services)[/\\\\].+\\.(py|sql)$",
+      "action": {
+        "type": "command",
+        "command": ".venv\\Scripts\\python.exe -m pytest backend/tests/persistence backend/tests/services -q -x"
+      }
+    }
+  ]
+}

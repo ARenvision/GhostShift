@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "GhostShift frontend check",
+      "trigger": "PostFileSave",
+      "matcher": "frontend[/\\\\]src[/\\\\](animation|state|components)[/\\\\].+\\.tsx?$",
+      "action": {
+        "type": "command",
+        "command": "npm --prefix frontend run test -- --run"
+      }
+    }
+  ]
+}

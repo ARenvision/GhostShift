@@ -1,0 +1,19 @@
+/* Guide page (Requirement 32.18). Scrolls vertically; no horizontal overflow at 390px. */
+.guide-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.guide-page * { min-width: 0; }
+.guide-page > .view-title, .guide-page > .guide-contents { grid-column: 1 / -1; }
+.guide-page > .view-title { margin: 0; font-size: 22px; }
+/* Section cards fill the content width: two columns from 900px, one below. */
+@media (min-width: 900px) {
+  .guide-page { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guide-page > #questions { grid-column: 1 / -1; }
+}
+.guide-contents ol { margin: 0; padding-left: 20px; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.guide-section { scroll-margin-top: 12px; margin: 0; }
+.guide-section h3 { margin-top: 0; }
+.guide-section ul, .guide-section ol { padding-left: 20px; }
+.guide-section .archive-list { list-style: none; padding-left: 0; }
+.guide-section .archive-list li { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between; }
+@media (max-width: 600px) {
+  .guide-contents ol { flex-direction: column; }
+}

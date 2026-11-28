@@ -1,0 +1,38 @@
+PS=5.1.26100.9818
+== pytest-prop3.txt 11/20/2026 18:07:45
+
+backend\tests\engine\test_prop_interruptions.py:49: AssertionError
+=========================== short test summary info ===========================
+FAILED backend/tests/engine/test_prop_interruptions.py::test_interruption_structure
+1 failed, 1 passed in 0.90s
+EXIT=1 
+== pytest-prop4.txt 11/20/2026 18:09:04
+....                                                                     [100%]
+4 passed in 0.97s
+EXIT=0 
+== golden-hash.txt 11/20/2026 18:06:43
+  File "<string>", line 1
+    "import
+    ^
+SyntaxError: unterminated string literal (detected at line 1)
+EXIT=1 
+config.py 4886 11/20/2026 09:39:25
+realization.py 4595 11/20/2026 09:51:35
+simulate.py 9200 11/20/2026 18:05:11
+testkit.py 2969 11/20/2026 09:51:36
+units.py 1757 11/20/2026 09:20:19
+__init__.py 0 11/20/2026 09:07:25
+test_config.py 1886 11/20/2026 09:39:29
+test_prop_interruptions.py 2581 11/20/2026 18:07:51
+test_prop_realization.py 1609 11/20/2026 18:03:54
+test_prop_stream_independence.py 5473 11/20/2026 18:03:46
+test_realization.py 2636 11/20/2026 09:51:40
+test_simulate_basic.py 1960 11/20/2026 18:05:21
+test_testkit.py 1789 11/20/2026 09:51:40
+test_units_basic.py 1144 11/20/2026 09:20:24
+test_units_fixtures.py 2511 11/20/2026 09:38:58
+test_units_properties.py 2711 11/20/2026 09:48:42
+__init__.py 0 11/20/2026 09:07:27
+units_golden.json 716 11/20/2026 09:20:21
+__init__.py 0 11/20/2026 09:07:29
+STATE_DONE

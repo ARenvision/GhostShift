@@ -1,0 +1,21 @@
+﻿MODIFIED=2026-11-21T09:14:12
+20: base = {"n": 150.0, "E": 450.0, "F": 10.0, "S": 10.0, "C": 500.0}
+29: def test_in_range_has_no_adjustments():
+36: def test_effort_over_workers_lower_bound_adjusts_finish():
+37: raw = {"n": 150.0, "E": 450.0, "F": 10.0, "S": 10.0, "C": 420.0}
+52: def test_n_clipped_both_sides():
+60: def test_e_uses_adjusted_n():
+68: def test_f_s_non_negative():
+74: def test_delay_scaling_preserves_ratio():
+81: def test_line_finish_uses_adjusted_delays():
+86: def test_f15_fixture():
+96: def test_two_workers_lower_bound_is_line_finish():
+103: def test_upper_bound_is_line_finish_plus_e():
+104: raw = {"n": 150.0, "E": 450.0, "F": 10.0, "S": 5.0, "C": 5000.0}
+110: def test_raw_not_mutated():
+117: def test_invalid_worker_count():
+127: def test_c_within_bounds_for_random_inputs(n, E, F, S, C, r):
+LOG_MODIFIED=2026-11-21T09:15:34
+................                                                         [100%]
+16 passed in 0.56s
+EXIT=0

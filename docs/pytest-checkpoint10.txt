@@ -1,0 +1,10 @@
+﻿........................................................................ [ 72%]
+............................                                             [100%]
+============================= slowest 5 durations =============================
+8.50s call     backend/tests/engine/test_prop_conservation.py::test_conservation_realizations
+6.38s call     backend/tests/engine/test_prop_staffing.py::test_staffing_drawn_realizations
+3.75s call     backend/tests/engine/test_prop_staffing.py::test_staffing_test_configurations
+2.13s call     backend/tests/engine/test_prop_metrics.py::test_metric_reconciliation_drawn_realizations
+2.01s call     backend/tests/engine/test_prop_line_timing.py::test_line_timing_random_realizations
+100 passed in 36.15s
+EXIT=0

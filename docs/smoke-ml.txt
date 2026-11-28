@@ -1,0 +1,20 @@
+START
+RNG_STREAM0 [101, 170, 183, 117, 183]
+RNG_STREAM1 [8, 4, 2, 5, 8]
+RNG_REPEAT_MATCH True
+C:\Contests\Ghostshift\.venv\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:606: ConvergenceWarning: lbfgs failed to converge after 6 iteration(s) (status=2):
+ABNORMAL: 
+
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result("lbfgs", opt_res, self.max_iter)
+C:\Contests\Ghostshift\.venv\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:606: ConvergenceWarning: lbfgs failed to converge after 6 iteration(s) (status=2):
+ABNORMAL: 
+
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result("lbfgs", opt_res, self.max_iter)
+MLP_FIT_OK iterations 6 outputs 5
+MLP_PREDICT [[-0.605, -0.5616, -0.2384, -0.9809, -0.9837]]
+MLP_DETERMINISTIC True
+SMOKE_ML_PASS

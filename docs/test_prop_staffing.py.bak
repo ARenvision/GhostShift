@@ -1,0 +1,139 @@
+"""Property test for staffing minimality, feasibility, and monotonicity [PD-1, PD-4].
+
+Feature: ghostshift-production-intelligence, Property 10: Staffing minimality, feasibility, and monotonicity
+
+**Validates: Requirements 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.8, 9.9, 9.15, 20.8, 20.9**
+
+T_finish(r) is taken from simulate(spec, real, workers=r), which is independent
+of the staffing module's correction_schedule. Timeline.packages is zero-based
+(index i is package i + 1).
+"""
+
+from __future__ import annotations
+
+from hypothesis import given, settings, strategies as st
+
+from ghostshift.engine.config import (
+    DefectSpec,
+    InterruptionSpec,
+    ScenarioSpec,
+)
+from ghostshift.engine.realization import draw_realization
+from ghostshift.engine.simulate import simulate
+from ghostshift.engine.staffing import (
+    CONSTRAINT_LATE_ARRIVAL,
+    CONSTRAINT_LINE_OVERRUN,
+    staffing_analysis,
+)
+from ghostshift.engine.testkit import build_fixture
+
+SHIFT = 288_000
+
+
+def _ceil_div(a: int, b: int) -> int:
+    return -(-a // b)
+
+
+def _check(spec: ScenarioSpec, real) -> None:
+    tl = simulate(spec, real)
+    res = staffing_analysis(tl, spec)
+    n = len(real.defects)
+
+    # Independent expectations from per-package data.
+    t_line = tl.packages[spec.package_count - 1].release_tick
+    assert res.t_line == t_line == tl.t_line
+    affected = [
+        (d.package_id, tl.packages[d.package_id - 1].release_tick, d.duration_ticks)
+        for d in real.defects
+    ]
+    late = [(pid, a, dur) for pid, a, dur in affected if a + dur > SHIFT]
+    load = sum(dur for _, _, dur in affected)
+
+    # Capacity reference (never the staffing result).
+    assert res.correction_load_ticks == load
+    assert res.capacity_reference == _ceil_div(load, SHIFT)
+    assert res.n_defects == n
+
+    # T_finish(r) non-increasing over 1..max(n, 1).
+    top = max(n, 1)
+    finish = {r: simulate(spec, real, workers=r).t_finish for r in range(1, top + 1)}
+    for r in range(1, top):
+        assert finish[r + 1] <= finish[r]
+
+    # Constraint classification.
+    if t_line > SHIFT:
+        assert res.constraint == CONSTRAINT_LINE_OVERRUN
+    elif late:
+        assert res.constraint == CONSTRAINT_LATE_ARRIVAL
+        assert sorted(p.package_id for p in res.late_packages) == sorted(
+            pid for pid, _, _ in late
+        )
+    else:
+        assert res.constraint is None
+    assert (res.constraint == CONSTRAINT_LINE_OVERRUN) == (t_line > SHIFT)
+
+    if res.constraint is not None:
+        assert res.r_min is None
+        assert res.additional_employees is None
+        assert res.t_finish is None
+        return
+
+    # Feasibility and minimality.
+    r_min = res.r_min
+    assert r_min is not None and 1 <= r_min <= top
+    assert finish[r_min] <= SHIFT
+    assert r_min == 1 or finish[r_min - 1] > SHIFT
+    assert res.additional_employees == r_min - 1
+
+    # Reuse of original arrivals and durations.
+    assert simulate(spec, real, workers=r_min).t_finish == res.t_finish == finish[r_min]
+
+    # Capacity reference is a lower bound when feasible.
+    assert res.capacity_reference <= r_min
+
+
+@settings(max_examples=100, deadline=None, database=None)
+@given(seed=st.integers(0, 2**128 - 1))
+def test_staffing_drawn_realizations(seed: int) -> None:
+    _check(ScenarioSpec(), draw_realization(seed))
+
+
+@st.composite
+def _fixtures(draw):
+    interval = draw(st.one_of(st.integers(40, 51), st.integers(52, 60)))
+    spec = ScenarioSpec(line_interval_ticks=interval)
+    n = draw(st.integers(0, 12))
+    near_end = st.integers(4900, 5000)
+    anywhere = st.integers(1, 5000)
+    ids = draw(
+        st.lists(
+            st.one_of(near_end, anywhere), min_size=n, max_size=n, unique=True
+        )
+    )
+    # Mostly production-range durations; sometimes long enough to arrive late.
+    durations = st.one_of(
+        st.integers(1200, 3000),
+        st.integers(1, 60_000),
+        st.integers(20_000, 60_000),
+    )
+    defects = [
+        DefectSpec(pid, draw(st.integers(1, 8)), draw(durations)) for pid in ids
+    ]
+    interruptions: list[InterruptionSpec] = []
+    if draw(st.booleans()):
+        interruptions.append(
+            InterruptionSpec(
+                1,
+                draw(st.sampled_from([1000, 2000, 3000, 4000])),
+                "equipment_stoppage",
+                draw(st.integers(4800, 9000)),
+            )
+        )
+    return build_fixture(spec, defects, interruptions)
+
+
+@settings(max_examples=100, deadline=None, database=None)
+@given(fixture=_fixtures())
+def test_staffing_test_configurations(fixture) -> None:
+    spec, real = fixture
+    _check(spec, real)

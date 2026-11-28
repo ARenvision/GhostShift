@@ -1,0 +1,43 @@
+
+FullName                                                    Length LastWriteTime        
+--------                                                    ------ -------------        
+C:\Contests\Ghostshift\docs\compat-run.txt                     108 11/20/2026 9:05:04 AM
+C:\Contests\Ghostshift\docs\compatibility-report.md           8654 11/20/2026 9:05:04 AM
+C:\Contests\Ghostshift\docs\frontend-build.txt                 389 11/19/2026 7:39:28 PM
+C:\Contests\Ghostshift\docs\frontend-npm-install-deps.txt      150 11/19/2026 7:36:44 PM
+C:\Contests\Ghostshift\docs\frontend-npm-install-dev.txt       153 11/19/2026 7:37:46 PM
+C:\Contests\Ghostshift\docs\frontend-npm-ls-vitest.txt         351 11/19/2026 7:46:58 PM
+C:\Contests\Ghostshift\docs\frontend-npm-ls.txt                593 11/19/2026 7:37:55 PM
+C:\Contests\Ghostshift\docs\frontend-playwright-install.txt   6860 11/19/2026 7:45:58 PM
+C:\Contests\Ghostshift\docs\frontend-playwright-test.txt       122 11/19/2026 7:49:17 PM
+C:\Contests\Ghostshift\docs\frontend-test-isolate.txt          720 11/19/2026 7:44:07 PM
+C:\Contests\Ghostshift\docs\frontend-test-node-env.txt         760 11/19/2026 7:43:05 PM
+C:\Contests\Ghostshift\docs\frontend-test-recheck.txt          314 11/20/2026 8:59:31 AM
+C:\Contests\Ghostshift\docs\frontend-test-threads.txt          720 11/19/2026 7:45:24 PM
+C:\Contests\Ghostshift\docs\frontend-test-upper.txt            273 11/19/2026 7:48:13 PM
+C:\Contests\Ghostshift\docs\frontend-test.txt                  812 11/19/2026 7:40:37 PM
+C:\Contests\Ghostshift\docs\import-check.txt                   397 11/19/2026 7:27:09 PM
+C:\Contests\Ghostshift\docs\smoke-api.txt                      405 11/19/2026 7:30:03 PM
+C:\Contests\Ghostshift\docs\smoke-ml.txt                      1000 11/19/2026 7:28:45 PM
+C:\Contests\Ghostshift\docs\smoke-node.txt                      63 11/19/2026 7:31:29 PM
+C:\Contests\Ghostshift\docs\_listing.txt                       607 11/20/2026 8:56:36 AM
+C:\Contests\Ghostshift\scripts\check_compat.py               12397 11/20/2026 9:01:23 AM
+
+
+
+
+
+ProcessId    : 2744
+CreationDate : 11/20/2026 8:00:00 AM
+CommandLine  : "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1118-904-0_26.1118.904.0_x64__3k8sg7r9htsxt\dependencies\node\bin\node.exe" "C:\Program 
+               Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1118-904-0_26.1118.904.0_x64__3k8sg7r9htsxt\dependencies\node\node_modules\@oai\artifact-tool\dist\artifact-session\host-daemon.mjs"
+
+ProcessId    : 24712
+CreationDate : 11/20/2026 8:00:13 AM
+CommandLine  : "C:\Program Files\Adobe\Adobe Creative Cloud Experience\libs\node.exe" "C:\Program Files\Adobe\Adobe Creative Cloud Experience\js\main.js"
+
+
+
+
+NOW=2026-11-20T09:06:24
+STATE_DONE

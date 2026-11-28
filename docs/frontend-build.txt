@@ -1,0 +1,14 @@
+
+> ghostshift-frontend@0.0.0 build
+> tsc --noEmit && vite build
+
+[36mvite v8.3.8 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 14 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  0.24 kB │ gzip:  0.18 kB
+dist/assets/index-DQ55qEIk.js  219.51 kB │ gzip: 68.59 kB
+
+[32m✓ built in 100ms[39m
+EXIT=0 

@@ -1,0 +1,12 @@
+ghostshift-frontend@0.0.0 c:\Contests\Ghostshift\frontend
+├─┬ @vitejs/plugin-react@6.3.0
+│ └── vite@8.3.8 deduped
+├── vite@8.3.8
+└─┬ vitest@4.1.12
+  ├── @vitest/expect@4.1.12
+  ├─┬ @vitest/mocker@4.1.12
+  │ └── vite@8.3.8 deduped
+  ├── @vitest/runner@4.1.12
+  └── vite@8.3.8 deduped
+
+EXIT=0 

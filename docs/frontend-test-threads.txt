@@ -1,0 +1,26 @@
+
+ RUN  v4.1.12 C:/Contests/Ghostshift/frontend
+
+ ❯ src/isolate.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/isolate.test.ts [ src/isolate.test.ts ]
+TypeError: Cannot read properties of undefined (reading 'config')
+ ❯ src/isolate.test.ts:3:1
+      1| import { describe, expect, it } from "vitest";
+      2|
+      3| describe("isolate", () => {
+       | ^
+      4|   it("works", () => {
+      5|     expect(1 + 1).toBe(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  19:45:23
+   Duration  1.61s (transform 23ms, setup 0ms, import 0ms, tests 0ms, environment 1.29s)
+
+EXIT=1 

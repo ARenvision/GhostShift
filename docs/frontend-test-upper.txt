@@ -1,0 +1,14 @@
+
+> ghostshift-frontend@0.0.0 test
+> vitest --run
+
+
+ RUN  v4.1.12 C:/Contests/Ghostshift/frontend
+
+
+ Test Files  2 passed (2)
+      Tests  3 passed (3)
+   Start at  19:48:11
+   Duration  1.84s (transform 32ms, setup 0ms, import 76ms, tests 8ms, environment 3.18s)
+
+EXIT=0 

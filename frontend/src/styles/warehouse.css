@@ -1,0 +1,118 @@
+/* Warehouse page layout (DDR-19 item 4): about 72% scene and 28% statistics, one column below 1100px. */
+/* The title and the banner share the first row (Requirement 32.16): the page is a wrapping flex row, the Live Floor
+   section is transparent (display: contents) so its banner can sit beside the title, and every other block takes
+   a full row. Below 1200px the banner wraps under the title. */
+.warehouse-page { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-width: 0; width: 100%; max-width: var(--warehouse-max-width, 100%); margin-inline: auto; }
+.warehouse-page > * { flex: 0 0 100%; }
+.warehouse-page > .live-floor { display: contents; }
+.warehouse-page .live-floor > * { flex: 0 0 100%; }
+.warehouse-page > .view-title { flex: 0 0 auto; order: -3; margin: 0; font-size: 20px; }
+.warehouse-page > .warehouse-banner,
+.warehouse-page .live-floor > .warehouse-banner { flex: 1 0 100%; order: -2; }
+.warehouse-page * { min-width: 0; }
+@media (min-width: 1200px) {
+  .warehouse-page > .warehouse-banner,
+  .warehouse-page .live-floor > .warehouse-banner { flex: 1 1 0; }
+}
+
+.warehouse-page .live-grid {
+  grid-template-columns: minmax(0, 72fr) minmax(0, 28fr);
+  justify-content: start;
+  gap: 12px;
+  align-items: start;
+}
+/* A single bounded workspace owns both tracks. Its maximum width is measured from the
+   actual header/toolbar/footer heights by WarehouseView, including after fonts load. */
+.warehouse-page .live-canvas { width: 100%; max-width: 100%; }
+@media (min-width: 1100px) {
+  .app-main:has(> .warehouse-page) { padding-top: 6px; padding-bottom: 6px; }
+  .warehouse-page .status-cards { grid-template-columns: 1.1fr .85fr 1fr 1.8fr .8fr 1.8fr .8fr; }
+  .warehouse-page .status-card-time, .warehouse-page .status-card-wide { grid-column: auto; }
+  .warehouse-page .status-card { padding: 4px 10px; }
+  .warehouse-page .status-card dd { font-size: 14px; white-space: normal; }
+  .warehouse-page .toolbar-row { padding: 0; position: static; gap: 4px 12px; }
+  .warehouse-page .playback-toolbar { gap: 6px; }
+  .warehouse-page .playback-toolbar .btn { padding: 3px 10px; min-height: 34px; }
+  .warehouse-page .progress-footer { padding: 3px 12px; }
+}
+.warehouse-page .live-side { overflow-wrap: anywhere; display: flex; flex-direction: column; gap: 6px; }
+/* Compact statistics: small row padding and line-height so the column is about as tall as the scene. */
+.warehouse-page .accumulator { padding: 8px 12px; font-size: 14px; line-height: 1.2; }
+.warehouse-page .accumulator h3 { font-size: 15px; margin: 0 0 2px; }
+.warehouse-page .accumulator ul li { padding: 2px 0; line-height: 1.2; gap: 6px; }
+.warehouse-page .accumulator ul li strong { font-size: 14px; }
+.warehouse-page .accumulator dl { margin-top: 4px; }
+.warehouse-page .accumulator dl > div { padding: 2px 0; }
+.warehouse-page .package-legend { margin: 0; padding: 4px 10px; gap: 2px 10px; font-size: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.warehouse-page .package-legend li { line-height: 1.2; }
+.warehouse-page .legend-carton { flex-shrink: 0; }
+
+.warehouse-plan-summary { margin-top: 4px; }
+
+.warehouse-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 10px;
+  background: var(--panel);
+  border: 1px solid var(--border, #2c323b);
+  border-left: 4px solid var(--muted);
+  border-radius: var(--radius);
+}
+.warehouse-banner h3 { margin: 0; font-size: 16px; }
+.warehouse-banner p { margin: 0; font-size: 14px; flex: 1 1 280px; }
+.warehouse-banner-actions { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-left: auto; }
+.warehouse-banner .btn { padding: 3px 10px; min-height: 30px; font-size: 14px; }
+.warehouse-banner-actions a { font-size: 14px; }
+/* One line from 1200px: heading and text inline, actions on the right. */
+@media (min-width: 1200px) {
+  .warehouse-banner { flex-wrap: nowrap; }
+  .warehouse-banner h3 { white-space: nowrap; }
+  .warehouse-banner p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .warehouse-banner-actions { flex-wrap: nowrap; white-space: nowrap; }
+}
+.warehouse-banner[data-state="paused"] { border-left-color: var(--warn); }
+.warehouse-banner[data-state="completed"] { border-left-color: var(--violet); }
+
+.warehouse-idle { display: grid; grid-template-columns: minmax(0, 72fr) minmax(0, 28fr); gap: 12px; align-items: start; }
+.warehouse-idle-art { position: relative; }
+.warehouse-idle-img { display: block; width: 100%; height: auto; aspect-ratio: 1774 / 887; filter: grayscale(0.6) brightness(0.8); }
+.warehouse-idle-label {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  font-size: 13px;
+}
+/* The Idle card is a narrow sidebar, not the full-width operational banner.
+   Stack its contents so nowrap rules cannot push Plan a shift off-screen. */
+.warehouse-idle-actions { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+.warehouse-idle-actions .warehouse-banner { width: 100%; flex-direction: column; align-items: flex-start; flex-wrap: wrap; gap: 12px; padding: 16px; }
+.warehouse-idle-actions .warehouse-banner h3 { white-space: normal; }
+.warehouse-idle-actions .warehouse-banner p { flex: none; width: 100%; white-space: normal; overflow: visible; text-overflow: clip; }
+.warehouse-idle-actions .warehouse-banner-actions { margin-left: 0; flex-wrap: wrap; white-space: normal; max-width: 100%; }
+.warehouse-idle-actions .warehouse-banner .btn { min-height: 38px; padding: 6px 14px; }
+
+@media (max-width: 1099.98px) {
+  .warehouse-page .live-grid,
+  .warehouse-idle { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+/* Workspace actions are visible on Warehouse in every state, including the live view. */
+.warehouse-page > .warehouse-workspace-toggle { flex: 0 0 auto; order: -1; margin-left: auto; min-height: 34px; padding: 5px 10px; font-size: 14px; border-color: #586474; color: #e0e6ed; }
+.warehouse-page > .warehouse-workspace-panel { flex: 0 0 100%; padding: 16px; }
+.warehouse-workspace-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.warehouse-workspace-heading h3 { margin: 0; }
+.warehouse-workspace-heading .btn { min-height: 32px; font-size: 14px; }
+.warehouse-workspace-panel > p { color: var(--muted); max-width: 90ch; }
+.warehouse-workspace-panel .workspace-section { margin-top: 12px; padding-top: 8px; }
+.warehouse-workspace-panel .confirm-box { max-width: 85ch; }
+@media (max-width: 599.98px) {
+  .warehouse-page > .warehouse-workspace-toggle { font-size: 13px; padding-inline: 8px; }
+  .warehouse-workspace-heading .btn { width: 100%; justify-content: center; }
+}

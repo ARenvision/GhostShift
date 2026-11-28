@@ -1,0 +1,13 @@
+START
+python 3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]
+executable C:\Contests\Ghostshift\.venv\Scripts\python.exe
+IMPORTED numpy 2.5.5
+IMPORTED scipy 1.18.1
+IMPORTED sklearn 1.9.1
+IMPORTED fastapi 0.165.0
+IMPORTED uvicorn 0.54.0
+IMPORTED pydantic 2.14.4
+IMPORTED pytest 9.2.0
+IMPORTED hypothesis 6.170.16
+IMPORTED httpx 0.28.1
+IMPORT_CHECK_PASS

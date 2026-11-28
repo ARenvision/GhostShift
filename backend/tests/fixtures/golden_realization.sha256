@@ -1,0 +1,3 @@
+# Golden realization hash. Root_Seed=20261120, numpy 2.5.5, Python 3.14.6.
+# SHA-256 of canonical_json(draw_realization(20261120)). Regenerate with scripts/gen_golden_hash.py.
+c0ee3b03caa28a694ce736dd14b5b4dc30cb01181926f7efbc2febc20075df43

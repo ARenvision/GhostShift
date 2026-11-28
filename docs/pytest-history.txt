@@ -1,0 +1,370 @@
+﻿FFFFFFFFFF.FF...                                                         [100%]
+================================== FAILURES ===================================
+__________________________ test_ordering_and_window ___________________________
+
+conn = <sqlite3.Connection object at 0x000001F49F4915D0>
+
+    def test_ordering_and_window(conn) -> None:
+        cfg = add_config(conn, KEY)
+        # Insert out of completion order so insertion order cannot explain the result.
+        seqs = [5, 1, 4, 2, 7, 3, 6]
+        ids = {s: add_run(conn, cfg, seq=s) for s in seqs}
+>       h = history(conn, n=5)
+            ^^^^^^^^^^^^^^^^^^
+
+backend\tests\persistence\test_comparable_history.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\tests\persistence\test_comparable_history.py:66: in history
+    return HistoryRepo(c).comparable_history(key, n)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\ghostshift\persistence\repositories\history.py:46: in comparable_history
+    runs = tuple(dict(zip(row.keys(), tuple(row))) for row in reversed(rows))
+           ^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+.0 = <list_reverseiterator object at 0x000001F49F435D50>
+
+>   runs = tuple(dict(zip(row.keys(), tuple(row))) for row in reversed(rows))
+                          ^^^^^^^^
+E   AttributeError: 'tuple' object has no attribute 'keys'
+
+backend\ghostshift\persistence\repositories\history.py:46: AttributeError
+_________________ test_non_completed_states_excluded[planned] _________________
+
+conn = <sqlite3.Connection object at 0x000001F49F492110>, state = 'planned'
+
+    @pytest.mark.parametrize("state", ["planned", "running", "paused", "cancelled", "failed"])
+    def test_non_completed_states_excluded(conn, state) -> None:
+        cfg = add_config(conn, KEY)
+        kept = add_run(conn, cfg, seq=1)
+        add_run(conn, cfg, final_state=state)
+>       assert history(conn).run_ids == (kept,)
+               ^^^^^^^^^^^^^
+
+backend\tests\persistence\test_comparable_history.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\tests\persistence\test_comparable_history.py:66: in history
+    return HistoryRepo(c).comparable_history(key, n)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\ghostshift\persistence\repositories\history.py:46: in comparable_history
+    runs = tuple(dict(zip(row.keys(), tuple(row))) for row in reversed(rows))
+           ^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+.0 = <list_reverseiterator object at 0x000001F49F435540>
+
+>   runs = tuple(dict(zip(row.keys(), tuple(row))) for row in reversed(rows))
+                          ^^^^^^^^
+E   AttributeError: 'tuple' object has no attribute 'keys'
+
+backend\ghostshift\persistence\repositories\history.py:46: AttributeError
+_________________ test_non_completed_states_excluded[running] _________________
+
+conn = <sqlite3.Connection object at 0x000001F49F492B60>, state = 'running'
+
+    @pytest.mark.parametrize("state", ["planned", "running", "paused", "cancelled", "failed"])
+    def test_non_completed_states_excluded(conn, state) -> None:
+        cfg = add_config(conn, KEY)
+        kept = add_run(conn, cfg, seq=1)
+        add_run(conn, cfg, final_state=state)
+>       assert history(conn).run_ids == (kept,)
+               ^^^^^^^^^^^^^
+
+backend\tests\persistence\test_comparable_history.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\tests\persistence\test_comparable_history.py:66: in history
+    return HistoryRepo(c).comparable_history(key, n)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\ghostshift\persistence\repositories\history.py:46: in comparable_history
+    runs = tuple(dict(zip(row.keys(), tuple(row))) for row in reversed(rows))
+           ^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+.0 = <list_reverseiterator object at 0x000001F49F436AD0>
+
+>   runs = tuple(dict(zip(row.keys(), tuple(row))) for row in reversed(rows))
+                          ^^^^^^^^
+E   AttributeError: 'tuple' object has no attribute 'keys'
+
+backend\ghostshift\persistence\repositories\history.py:46: AttributeError
+_________________ test_non_completed_states_excluded[paused] __________________
+
+conn = <sqlite3.Connection object at 0x000001F49F493970>, state = 'paused'
+
+    @pytest.mark.parametrize("state", ["planned", "running", "paused", "cancelled", "failed"])
+    def test_non_completed_states_excluded(conn, state) -> None:
+        cfg = add_config(conn, KEY)
+        kept = add_run(conn, cfg, seq=1)
+        add_run(conn, cfg, final_state=state)
+>       assert history(conn).run_ids == (kept,)
+               ^^^^^^^^^^^^^
+
+backend\tests\persistence\test_comparable_history.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\tests\persistence\test_comparable_history.py:66: in history
+    return HistoryRepo(c).comparable_history(key, n)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\ghostshift\persistence\repositories\history.py:46: in comparable_history
+    runs = tuple(dict(zip(row.keys(), tuple(row))) for row in reversed(rows))
+           ^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+.0 = <list_reverseiterator object at 0x000001F49F437400>
+
+>   runs = tuple(dict(zip(row.keys(), tuple(row))) for row in reversed(rows))
+                          ^^^^^^^^
+E   AttributeError: 'tuple' object has no attribute 'keys'
+
+backend\ghostshift\persistence\repositories\history.py:46: AttributeError
+________________ test_non_completed_states_excluded[cancelled] ________________
+
+conn = <sqlite3.Connection object at 0x000001F49F4DC5E0>, state = 'cancelled'
+
+    @pytest.mark.parametrize("state", ["planned", "running", "paused", "cancelled", "failed"])
+    def test_non_completed_states_excluded(conn, state) -> None:
+        cfg = add_config(conn, KEY)
+        kept = add_run(conn, cfg, seq=1)
+        add_run(conn, cfg, final_state=state)
+>       assert history(conn).run_ids == (kept,)
+               ^^^^^^^^^^^^^
+
+backend\tests\persistence\test_comparable_history.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\tests\persistence\test_comparable_history.py:66: in history
+    return HistoryRepo(c).comparable_history(key, n)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\ghostshift\persistence\repositories\history.py:46: in comparable_history
+    runs = tuple(dict(zip(row.keys(), tuple(row))) for row in reversed(rows))
+           ^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+.0 = <list_reverseiterator object at 0x000001F49F437E50>
+
+>   runs = tuple(dict(zip(row.keys(), tuple(row))) for row in reversed(rows))
+                          ^^^^^^^^
+E   AttributeError: 'tuple' object has no attribute 'keys'
+
+backend\ghostshift\persistence\repositories\history.py:46: AttributeError
+_________________ test_non_completed_states_excluded[failed] __________________
+
+conn = <sqlite3.Connection object at 0x000001F49F4DD030>, state = 'failed'
+
+    @pytest.mark.parametrize("state", ["planned", "running", "paused", "cancelled", "failed"])
+    def test_non_completed_states_excluded(conn, state) -> None:
+        cfg = add_config(conn, KEY)
+        kept = add_run(conn, cfg, seq=1)
+        add_run(conn, cfg, final_state=state)
+>       assert history(conn).run_ids == (kept,)
+               ^^^^^^^^^^^^^
+
+backend\tests\persistence\test_comparable_history.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\tests\persistence\test_comparable_history.py:66: in history
+    return HistoryRepo(c).comparable_history(key, n)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\ghostshift\persistence\repositories\history.py:46: in comparable_history
+    runs = tuple(dict(zip(row.keys(), tuple(row))) for row in reversed(rows))
+           ^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+.0 = <list_reverseiterator object at 0x000001F49F4F5E40>
+
+>   runs = tuple(dict(zip(row.keys(), tuple(row))) for row in reversed(rows))
+                          ^^^^^^^^
+E   AttributeError: 'tuple' object has no attribute 'keys'
+
+backend\ghostshift\persistence\repositories\history.py:46: AttributeError
+________________________ test_generated_runs_included _________________________
+
+conn = <sqlite3.Connection object at 0x000001F49F493E20>
+
+    def test_generated_runs_included(conn) -> None:
+        cfg = add_config(conn, KEY)
+        a = add_run(conn, cfg, seq=1)
+        g = add_run(conn, cfg, seq=2, origin="generated")
+>       h = history(conn)
+            ^^^^^^^^^^^^^
+
+backend\tests\persistence\test_comparable_history.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\tests\persistence\test_comparable_history.py:66: in history
+    return HistoryRepo(c).comparable_history(key, n)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\ghostshift\persistence\repositories\history.py:46: in comparable_history
+    runs = tuple(dict(zip(row.keys(), tuple(row))) for row in reversed(rows))
+           ^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+.0 = <list_reverseiterator object at 0x000001F49F437C10>
+
+>   runs = tuple(dict(zip(row.keys(), tuple(row))) for row in reversed(rows))
+                          ^^^^^^^^
+E   AttributeError: 'tuple' object has no attribute 'keys'
+
+backend\ghostshift\persistence\repositories\history.py:46: AttributeError
+__________________ test_replay_and_whatif_rows_never_appear ___________________
+
+conn = <sqlite3.Connection object at 0x000001F49F493100>
+
+    def test_replay_and_whatif_rows_never_appear(conn) -> None:
+        cfg = add_config(conn, KEY)
+        a = add_run(conn, cfg, seq=1)
+        for kind in ("what_if", "replay"):
+            conn.execute(
+                "INSERT INTO whatif_result VALUES (?,?,?,3,1,'{}','t')", (f"w-{kind}", a, kind)
+            )
+>       assert history(conn).run_ids == (a,)
+               ^^^^^^^^^^^^^
+
+backend\tests\persistence\test_comparable_history.py:105: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\tests\persistence\test_comparable_history.py:66: in history
+    return HistoryRepo(c).comparable_history(key, n)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\ghostshift\persistence\repositories\history.py:46: in comparable_history
+    runs = tuple(dict(zip(row.keys(), tuple(row))) for row in reversed(rows))
+           ^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+.0 = <list_reverseiterator object at 0x000001F49F4378B0>
+
+>   runs = tuple(dict(zip(row.keys(), tuple(row))) for row in reversed(rows))
+                          ^^^^^^^^
+E   AttributeError: 'tuple' object has no attribute 'keys'
+
+backend\ghostshift\persistence\repositories\history.py:46: AttributeError
+_________________________ test_different_key_excluded _________________________
+
+conn = <sqlite3.Connection object at 0x000001F49F4925C0>
+
+    def test_different_key_excluded(conn) -> None:
+        mine, other = add_config(conn, KEY), add_config(conn, "key-b")
+        a = add_run(conn, mine, seq=1)
+        add_run(conn, other, seq=2)
+>       assert history(conn).run_ids == (a,)
+               ^^^^^^^^^^^^^
+
+backend\tests\persistence\test_comparable_history.py:113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\tests\persistence\test_comparable_history.py:66: in history
+    return HistoryRepo(c).comparable_history(key, n)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\ghostshift\persistence\repositories\history.py:46: in comparable_history
+    runs = tuple(dict(zip(row.keys(), tuple(row))) for row in reversed(rows))
+           ^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+.0 = <list_reverseiterator object at 0x000001F49F436B90>
+
+>   runs = tuple(dict(zip(row.keys(), tuple(row))) for row in reversed(rows))
+                          ^^^^^^^^
+E   AttributeError: 'tuple' object has no attribute 'keys'
+
+backend\ghostshift\persistence\repositories\history.py:46: AttributeError
+__________________ test_correction_worker_count_changes_key ___________________
+
+conn = <sqlite3.Connection object at 0x000001F49F491B70>
+
+    def test_correction_worker_count_changes_key(conn) -> None:
+        k1 = build_comparable_key(ScenarioSpec(correction_workers=1), "1.0.0")
+        k2 = build_comparable_key(ScenarioSpec(correction_workers=2), "1.0.0")
+        assert k1 != k2
+        c1, c2 = add_config(conn, k1), add_config(conn, k2)
+        a = add_run(conn, c1, seq=1)
+        add_run(conn, c2, seq=2)
+>       assert history(conn, key=k1).run_ids == (a,)
+               ^^^^^^^^^^^^^^^^^^^^^
+
+backend\tests\persistence\test_comparable_history.py:124: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\tests\persistence\test_comparable_history.py:66: in history
+    return HistoryRepo(c).comparable_history(key, n)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\ghostshift\persistence\repositories\history.py:46: in comparable_history
+    runs = tuple(dict(zip(row.keys(), tuple(row))) for row in reversed(rows))
+           ^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+.0 = <list_reverseiterator object at 0x000001F49F4364A0>
+
+>   runs = tuple(dict(zip(row.keys(), tuple(row))) for row in reversed(rows))
+                          ^^^^^^^^
+E   AttributeError: 'tuple' object has no attribute 'keys'
+
+backend\ghostshift\persistence\repositories\history.py:46: AttributeError
+___________________ test_engine_major_excludes_minor_keeps ____________________
+
+conn = <sqlite3.Connection object at 0x000001F49F4DC8B0>
+
+    def test_engine_major_excludes_minor_keeps(conn) -> None:
+        spec = ScenarioSpec()
+        k_old = build_comparable_key(spec, "1.0.0")
+        k_minor = build_comparable_key(spec, "1.4.2")
+        k_major = build_comparable_key(spec, "2.0.0")
+        assert k_old == k_minor
+        assert k_old != k_major
+        old, major = add_config(conn, k_old), add_config(conn, k_major)
+        a = add_run(conn, old, seq=1)
+        add_run(conn, major, seq=2)
+>       assert history(conn, key=k_minor).run_ids == (a,)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+backend\tests\persistence\test_comparable_history.py:145: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\tests\persistence\test_comparable_history.py:66: in history
+    return HistoryRepo(c).comparable_history(key, n)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\ghostshift\persistence\repositories\history.py:46: in comparable_history
+    runs = tuple(dict(zip(row.keys(), tuple(row))) for row in reversed(rows))
+           ^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+.0 = <list_reverseiterator object at 0x000001F49F4351E0>
+
+>   runs = tuple(dict(zip(row.keys(), tuple(row))) for row in reversed(rows))
+                          ^^^^^^^^
+E   AttributeError: 'tuple' object has no attribute 'keys'
+
+backend\ghostshift\persistence\repositories\history.py:46: AttributeError
+___________________ test_fewer_runs_than_window_returns_all ___________________
+
+conn = <sqlite3.Connection object at 0x000001F49F4DDE40>
+
+    def test_fewer_runs_than_window_returns_all(conn) -> None:
+        cfg = add_config(conn, KEY)
+        ids = [add_run(conn, cfg, seq=s) for s in (1, 2, 3)]
+>       h = history(conn, n=20)
+            ^^^^^^^^^^^^^^^^^^^
+
+backend\tests\persistence\test_comparable_history.py:151: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\tests\persistence\test_comparable_history.py:66: in history
+    return HistoryRepo(c).comparable_history(key, n)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\ghostshift\persistence\repositories\history.py:46: in comparable_history
+    runs = tuple(dict(zip(row.keys(), tuple(row))) for row in reversed(rows))
+           ^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+.0 = <list_reverseiterator object at 0x000001F49F37FA30>
+
+>   runs = tuple(dict(zip(row.keys(), tuple(row))) for row in reversed(rows))
+                          ^^^^^^^^
+E   AttributeError: 'tuple' object has no attribute 'keys'
+
+backend\ghostshift\persistence\repositories\history.py:46: AttributeError
+=========================== short test summary info ===========================
+FAILED backend/tests/persistence/test_comparable_history.py::test_ordering_and_window
+FAILED backend/tests/persistence/test_comparable_history.py::test_non_completed_states_excluded[planned]
+FAILED backend/tests/persistence/test_comparable_history.py::test_non_completed_states_excluded[running]
+FAILED backend/tests/persistence/test_comparable_history.py::test_non_completed_states_excluded[paused]
+FAILED backend/tests/persistence/test_comparable_history.py::test_non_completed_states_excluded[cancelled]
+FAILED backend/tests/persistence/test_comparable_history.py::test_non_completed_states_excluded[failed]
+FAILED backend/tests/persistence/test_comparable_history.py::test_generated_runs_included
+FAILED backend/tests/persistence/test_comparable_history.py::test_replay_and_whatif_rows_never_appear
+FAILED backend/tests/persistence/test_comparable_history.py::test_different_key_excluded
+FAILED backend/tests/persistence/test_comparable_history.py::test_correction_worker_count_changes_key
+FAILED backend/tests/persistence/test_comparable_history.py::test_engine_major_excludes_minor_keeps
+FAILED backend/tests/persistence/test_comparable_history.py::test_fewer_runs_than_window_returns_all
+12 failed, 4 passed in 1.72s
+EXIT=1

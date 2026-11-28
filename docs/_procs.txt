@@ -1,0 +1,4 @@
+﻿23624 11/20/2026 21:19:14 "C:\Contests\Ghostshift\.venv\Scripts\python.exe" -m pytest backend\tests\engine\test_prop_staffing.py -q
+30020 11/20/2026 21:19:14 "C:\Contests\Ghostshift\.venv\Scripts\python.exe" -m pytest backend\tests\engine\test_prop_staffing.py -q
+LOGSIZE=0
+NOW=2026-11-20T21:22:01

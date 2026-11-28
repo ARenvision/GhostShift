@@ -1,0 +1,2 @@
+OK: environments match lock files (current mode)
+EXIT=0 

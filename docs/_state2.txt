@@ -1,0 +1,33 @@
+
+Name                             Length LastWriteTime        
+----                             ------ -------------        
+.gitignore                          157 11/20/2026 9:07:24 AM
+kiro_packaging_line_directive.md  24056 11/18/2026 8:31:14 PM
+pyproject.toml                      247 11/20/2026 9:07:23 AM
+requirements.in                     292 11/20/2026 9:11:20 AM
+requirements.lock.txt             43955 11/20/2026 9:12:16 AM
+
+
+
+
+Name                      Length LastWriteTime        
+----                      ------ -------------        
+compat-run.txt               108 11/20/2026 9:05:04 AM
+compatibility-report.md     8654 11/20/2026 9:05:04 AM
+freeze.txt                   749 11/20/2026 9:11:12 AM
+frontend-test-recheck.txt    314 11/20/2026 8:59:31 AM
+lock-compile.txt           44777 11/20/2026 9:12:16 AM
+lock-dryrun.txt             5326 11/20/2026 9:13:55 AM
+lock-pins.txt                801 11/20/2026 9:13:53 AM
+npm-ls0.txt                  593 11/20/2026 9:15:52 AM
+pytest-skeleton.txt          109 11/20/2026 9:08:40 AM
+x0.txt                       760 11/20/2026 9:11:12 AM
+x1.txt                       145 11/20/2026 9:11:13 AM
+_listing.txt                 607 11/20/2026 8:56:36 AM
+_state.txt                  2767 11/20/2026 9:06:24 AM
+_state2.txt                  449 11/20/2026 9:17:17 AM
+
+
+
+
+STATE_DONE

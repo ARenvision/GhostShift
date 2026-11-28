@@ -1,0 +1,119 @@
+/* Task 22.11: logo, introduction, help dialog, and Planning presentation (Requirement 31). */
+
+.app-title { display: inline-flex; align-items: center; gap: 10px; }
+.logo { flex: none; }
+.app-nav { align-items: center; }
+.nav-help { margin-left: auto; min-height: 36px; }
+
+/* Introduction panel: informational, never blocks a control. */
+.intro-panel { border-color: var(--violet); margin: 0 0 var(--s4); }
+.intro-head { display: flex; align-items: center; gap: var(--s3); }
+.intro-head h3 { margin: 0; flex: 1; }
+.intro-panel p { margin: var(--s2) 0; }
+
+/* Help dialog. */
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 12px;
+  background: rgba(5, 7, 9, 0.72);
+  overflow-y: auto;
+}
+.dialog {
+  width: min(760px, 100%);
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--violet);
+  border-radius: 10px;
+  padding: var(--s4);
+}
+.dialog-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); }
+.dialog-head h2 { margin: 0; font-size: 22px; }
+.dialog-body h3 { margin: var(--s4) 0 var(--s2); font-size: 18px; }
+.dialog-body h4 { margin: var(--s3) 0 var(--s2); }
+.dialog-body li { margin: 4px 0; }
+.workspace-section { border-top: 1px solid var(--border); margin-top: var(--s4); }
+.workspace-blocked { color: var(--accent); }
+.confirm-box { border: 1px solid var(--accent); border-radius: 8px; padding: var(--s3); }
+.archive-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
+.archive-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2); }
+button.btn-danger:not(:disabled), .btn-danger:not(:disabled) { border-color: #c0584a; color: #ffb4a8; background: #2a1411; }
+
+/* Planning: fixed-scenario summary and selectable basis cards. */
+.scenario-summary { margin: 0 0 var(--s3); color: var(--muted); }
+.basis-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--s3); }
+.basis-card { border: 1px solid var(--border); border-radius: 8px; padding: var(--s3); background: #12161a; }
+.basis-card.is-selected { border-color: var(--accent); background: #211a08; }
+.basis-card.is-off { opacity: 0.7; }
+.basis-card > label { display: flex; align-items: flex-start; gap: var(--s2); cursor: pointer; font-weight: 600; }
+.basis-card .basis-status { display: block; font-weight: 400; font-size: 14px; color: var(--muted); }
+.basis-card .basis-status[data-available="true"] { color: #8fd69a; }
+.basis-card details { margin-top: var(--s2); font-size: 14px; }
+.basis-card summary { cursor: pointer; color: var(--muted); }
+.planning-view .btn-primary:not(:disabled) { box-shadow: 0 0 0 2px rgba(242, 169, 0, 0.35); }
+
+/* Planning refresh: shared dark theme, explicit steps, clear choices and readable targets. */
+.planning-view { --planning-border: #343b46; }
+.planning-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; margin: 4px 0 12px; }
+.planning-heading h3 { font-size: 27px; margin: 0 0 5px; letter-spacing: -.015em; }
+.planning-heading p { margin: 0; }
+.planning-heading .planning-eyebrow { color: var(--accent); text-transform: uppercase; font-size: 12px; font-weight: 700; letter-spacing: .12em; margin-bottom: 5px; }
+.planning-heading .scenario-summary { max-width: 430px; border-left: 2px solid var(--planning-border); padding-left: 18px; font-size: 14px; line-height: 1.6; }
+.planning-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; gap: 12px; margin: 0 0 18px; padding: 0; }
+.planning-steps li { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: #11151a; color: var(--muted); font-weight: 600; }
+.planning-step-number { display: grid; place-items: center; width: 32px; height: 32px; flex-shrink: 0; border: 1px solid #3c4552; border-radius: 50%; font-family: var(--font-mono); font-size: 14px; }
+.planning-steps small { display: block; font-size: 13px; font-weight: 400; margin-top: 2px; }
+.planning-steps li[data-state="current"] { background: #231c0c; border-color: #8b6a20; color: #ffe0a0; }
+.planning-steps li[data-state="current"] .planning-step-number { color: #17120a; background: var(--accent); border-color: var(--accent); }
+.planning-steps li[data-state="done"] { color: #b9d9c5; }
+.planning-steps li[data-state="done"] .planning-step-number { border-color: #4b8a66; }
+.planning-view .step-panel { padding: 18px; border-color: var(--planning-border); }
+.planning-view .step-panel > h3 { font-size: 20px; }
+.planning-view .planning-lead { margin: 8px 0; color: var(--text); }
+.planning-view .step-panel > .muted { margin: 0 0 18px; font-size: 14px; }
+.planning-view .target-editor fieldset { min-width: 0; border: 0; margin: 0; padding: 0; }
+.planning-view .target-editor legend { margin-bottom: 10px; font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: .04em; }
+.planning-view .basis-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.planning-view .basis-card { padding: 14px; border: 1px solid var(--planning-border); border-radius: 10px; background: #11151a; }
+.planning-view .basis-card.is-selected { border-color: var(--accent); background: #211b0f; box-shadow: inset 0 3px 0 var(--accent); }
+.planning-view .basis-card.is-off { opacity: 1; }
+.planning-view .basis-card > label { gap: 10px; font-size: 17px; line-height: 1.35; }
+.planning-view .basis-card input[type="radio"] { accent-color: var(--accent); margin-top: 4px; width: 16px; height: 16px; flex: none; }
+.planning-view .basis-card.is-off > label { color: var(--muted); cursor: default; }
+.planning-view .basis-status { margin-top: 6px; font-size: 13px; }
+.planning-view .basis-description { color: var(--text); font-size: 14px; line-height: 1.45; margin: 10px 0 6px; }
+.planning-view .basis-progress { font-size: 14px; line-height: 1.4; margin: 6px 0; color: var(--muted); }
+.planning-view .basis-caution { font-size: 13px; line-height: 1.4; margin: 6px 0; color: #d5bf9a; }
+.planning-view .basis-help { border-top: 1px solid var(--border); padding-top: 8px; margin-top: 8px; font-size: 14px; }
+.planning-view .basis-help summary { color: #f0c772; cursor: pointer; font-size: 14px; }
+.planning-view .basis-help p { margin: 10px 0 0; line-height: 1.5; color: var(--muted); }
+.planning-view .target-copy-note { margin: 16px 0; padding: 12px 14px; border-left: 3px solid var(--violet); background: #191722; font-size: 14px; }
+.planning-view .targets-fieldset { margin-top: 20px !important; }
+.planning-view .target-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+.planning-view .target-field { display: flex; flex-direction: column; gap: 8px; padding: 14px; background: #101419; border: 1px solid var(--border); border-radius: 8px; min-width: 0; }
+.planning-view .target-field > span { min-height: 40px; font-size: 14px; font-weight: 600; }
+.planning-view .target-field input { width: 100%; min-width: 0; min-height: 44px; font-family: var(--font-mono); font-size: 18px; }
+.planning-view .target-field small { color: var(--muted); font-size: 13px; line-height: 1.45; }
+.planning-view .target-submit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+.planning-view .target-submit-row button { min-height: 42px; padding: 8px 18px; }
+.planning-view .target-submit-hint { margin: 0; font-size: 14px; }
+.planning-view .target-error { padding: 12px 14px; border: 1px solid var(--bad); border-radius: 6px; color: #ffb8af; background: #271819; }
+.planning-view .start-panel { padding: 18px 20px; border-color: #795e24; background: #1b180f; }
+.planning-view .start-panel > p { margin: 0; font-size: 14px; }
+.planning-view .planning-notice { padding: 10px 14px; border: 1px solid #48644e; border-radius: 6px; background: #122119; color: #b9e0c4; }
+.planning-view .btn-save { border-color: #8f74c0; background: #211b2d; }
+@media (max-width: 749.98px) {
+  .planning-heading h3 { font-size: 24px; }
+  .planning-heading .scenario-summary { border-left: 0; padding-left: 0; }
+  .planning-steps { gap: 6px; }
+  .planning-steps li { padding: 10px 8px; gap: 6px; font-size: 13px; align-items: flex-start; }
+  .planning-steps small { display: none; }
+  .planning-step-number { width: 24px; height: 24px; font-size: 12px; }
+  .planning-view .basis-cards { grid-template-columns: minmax(0, 1fr); }
+  .planning-view .step-panel { padding: 16px; }
+  .planning-view .target-field > span { min-height: 0; }
+}

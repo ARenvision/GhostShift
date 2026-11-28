@@ -1,0 +1,4 @@
+REPORT C:\Contests\Ghostshift\docs\compatibility-report.md
+COMPAT_FAILURES []
+CHECK_COMPAT_DONE
+EXIT=0 

@@ -1,0 +1,488 @@
+:root {
+  --bg: #0e1114;
+  --panel: #171c21;
+  --border: #2a323a;
+  --text: #e3e8ec;
+  --muted: #8d99a4;
+  --accent: #f2a900;
+  --font-sans: Barlow, "Segoe UI", Arial, Helvetica, sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { margin: 0; min-height: 100%; }
+
+/* DDR-6: the page itself never scrolls sideways; wide content scrolls inside its own container. */
+html, body { max-width: 100%; overflow-x: hidden; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px; /* body text stays at 14 px or more at every width */
+  line-height: 1.45;
+  /* Long identifiers such as run IDs wrap instead of widening the page. */
+  overflow-wrap: anywhere;
+}
+
+img, canvas, svg { max-width: 100%; }
+
+.app-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 8px 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+
+.app-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.app-nav { display: flex; gap: 4px; flex-wrap: wrap; min-width: 0; }
+
+.app-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-bottom: 2px solid transparent;
+  font-weight: 500;
+}
+
+.app-nav a:hover { color: var(--text); }
+.app-nav a.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* Laptop layout (1280 px and above is the minimum supported laptop width): two or more columns. */
+.app-main {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 16px;
+  min-width: 0;
+}
+
+.app-main > * { min-width: 0; }
+.app-main > section { grid-column: 1 / -1; }
+.app-main > .view-title-block { grid-column: 1 / -1; }
+
+/* Secondary sections of a view sit below the key figures, in a responsive grid. */
+.view-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.view-grid > * { min-width: 0; }
+
+/* Live Floor: the accumulator sits beside the canvas on wide screens. */
+.live-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.live-grid > * { min-width: 0; }
+
+.start-panel { margin: 8px 0; }
+
+.view-title { margin: 0 0 8px; font-size: 24px; font-weight: 600; }
+.mono { font-family: var(--font-mono); }
+
+/* Tables scroll horizontally inside their own container (ScrollTable and ChartWithTable). */
+.table-scroll,
+.chart-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
+.chart-table-scroll { max-height: 240px; }
+
+.table-scroll table,
+.chart-table-scroll table {
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table-scroll th,
+.table-scroll td,
+.chart-table-scroll th,
+.chart-table-scroll td {
+  padding: 4px 8px;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+
+.table-scroll td,
+.chart-table-scroll td { font-family: var(--font-mono); }
+
+.chart-with-table { min-width: 0; max-width: 100%; }
+
+/* Intermediate: tablets and small laptops stack the canvas and accumulator. */
+@media (max-width: 1023.98px) {
+  .live-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Narrow screens (390 x 844 target): a single column below 720 px. */
+@media (max-width: 719.98px) {
+  .app-main,
+  .view-grid,
+  .live-grid { grid-template-columns: minmax(0, 1fr); }
+  .app-main { padding: 12px; gap: 12px; }
+  .app-header { flex-direction: column; align-items: flex-start; padding: 8px 12px; }
+  .app-nav { width: 100%; }
+  .app-nav a { padding: 8px 10px; }
+  .view-title { font-size: 22px; }
+}
+
+/* ---- Clarification 21, DDR-17 items 6 and 7: shared dark warehouse dashboard style for all four views. ---- */
+:root {
+  --bg: #0b0d10;
+  --panel: #15181d;
+  --panel-2: #1c2026;
+  --border: #2a2f37;
+  --text: #e6e9ed;
+  --muted: #a3acb6; /* 7.4:1 on --panel */
+  --accent: #f2a900;
+  --violet: #8b63e6;
+  --ok: #36d26b;
+  --warn: #e8a820;
+  --bad: #e05252;
+  --radius: 8px;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+}
+
+body { background: var(--bg); }
+h2, h3, h4 { margin: 0 0 var(--s2); line-height: 1.2; }
+h3 { font-size: 18px; font-weight: 600; }
+a { color: #f6c453; }
+a:hover { color: var(--accent); }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+
+.app-header { min-height: 52px; background: #101317; }
+.app-title { color: var(--text); letter-spacing: 0.14em; }
+.app-nav a { font-size: 16px; padding: 14px 14px 12px; border-bottom-width: 3px; }
+
+/* Panels: the same treatment in Planning, Live Floor, Results, and History. */
+.panel,
+.start-panel,
+.view-grid > section,
+.view-grid > div,
+.results-view > section,
+.history-view > section,
+.staleness-banner,
+.accumulator {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--s4);
+  min-width: 0;
+}
+.panel-flush { padding: 0; overflow: hidden; }
+.start-panel { margin: 0 0 var(--s4); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); }
+.start-panel > h3, .start-panel > p { flex-basis: 100%; margin: 0; }
+.staleness-banner { border-color: var(--warn); margin-bottom: var(--s4); }
+.planning-notice { color: var(--accent); }
+
+/* Controls: enabled, disabled, selected, and focused states (Requirement 30.15). */
+button, select, input { font: inherit; }
+button, .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 38px;
+  padding: 6px 14px;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid #3a404a;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: #59606b; background: #232831; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary:not(:disabled) { background: #3a2c08; border-color: var(--accent); color: #ffd36b; }
+button[aria-pressed="true"] { background: #2a1f4d; border-color: var(--violet); color: #e3d7ff; }
+button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible {
+  outline: 3px solid #7cc4ff;
+  outline-offset: 2px;
+}
+select, input[type="number"] {
+  min-height: 38px;
+  padding: 4px 10px;
+  color: var(--text);
+  background: #0f1216;
+  border: 1px solid #3a404a;
+  border-radius: 6px;
+}
+select:disabled, input:disabled { opacity: 0.5; }
+input[readonly] { color: var(--muted); background: #13161a; }
+
+/* Live Floor: status cards. */
+.live-floor { display: flex; flex-direction: column; gap: var(--s3); }
+.live-floor > .view-title { margin: 0; }
+.status-bar { margin: 0; }
+.status-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0;
+  margin: 0;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.status-card { padding: var(--s2) var(--s4); border-right: 1px solid var(--border); min-width: 0; }
+.status-card:last-child { border-right: 0; }
+.status-card-wide { grid-column: span 2; }
+.status-card dt { color: var(--muted); font-size: 14px; }
+.status-card dd { margin: 2px 0 0; font-size: 17px; font-weight: 700; font-family: var(--font-mono); }
+.status-card[data-state="warn"] dd { color: var(--warn); }
+.status-card-wide dd { font-size: 16px; font-family: var(--font-sans); }
+
+/* Live Floor: playback toolbar (Requirement 30.5), sticky so it stays visible. */
+.toolbar-row {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s4);
+  padding: var(--s2) 0;
+  background: var(--bg);
+}
+.playback-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+.toolbar-sep { width: 1px; height: 28px; background: var(--border); margin: 0 var(--s1); }
+.toolbar-field { display: inline-flex; align-items: center; gap: var(--s2); color: var(--muted); }
+.toolbar-note, .toolbar-status { margin: 0; color: var(--muted); font-size: 14px; }
+.btn-demo:not(:disabled) { border-color: var(--violet); }
+.btn-icon { display: inline-block; width: 12px; height: 12px; background: currentColor; }
+.icon-pause { width: 10px; background: linear-gradient(90deg, currentColor 35%, transparent 35% 65%, currentColor 65%); }
+.icon-play { clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.icon-stop { border-radius: 2px; }
+
+/* Live Floor: warehouse scene with the category panel beside it. */
+.live-grid { grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); gap: var(--s3); align-items: stretch; }
+/* Fixed to the background's 1774 x 887 aspect, so the canvas, paths, and DOM overlays share coordinates. */
+.scene { position: relative; width: 100%; aspect-ratio: 1774 / 887; height: auto; background: #111318; }
+.scene-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.scene-label {
+  position: absolute;
+  transform: translate(-50%, 0);
+  padding: 2px 10px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #f1f3f5;
+  background: rgba(14, 16, 20, 0.88);
+  border: 1px solid #4a505a;
+  border-radius: 6px;
+  pointer-events: none;
+}
+/* The legend is a normal DOM list outside the scene box (side column). */
+.package-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 4px 12px;
+  margin: 8px 0 0;
+  padding: 6px 12px;
+  list-style: none;
+  font-size: 13px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.package-legend li { display: flex; align-items: center; gap: 6px; line-height: 1.2; }
+.ghost-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.ghost { position: absolute; transform: translate(-50%, -50%); text-align: center; color: #fff; font-size: 12px; line-height: 1.1; }
+.ghost-body { filter: drop-shadow(0 0 6px rgba(180, 140, 255, 0.8)); }
+.ghost-label { padding: 1px 4px; background: rgba(20, 12, 40, 0.8); border-radius: 4px; white-space: nowrap; }
+
+/* Live Floor: category counters. */
+.accumulator h3 { font-size: 18px; }
+.accumulator ul li { align-items: center; padding: 5px 0; border-bottom: 1px solid #22262d; }
+.accumulator ul li span { flex: 1; min-width: 0; }
+.accumulator ul li strong { font-family: var(--font-mono); font-size: 16px; }
+.accumulator dl { margin: var(--s3) 0 0; }
+.accumulator dl > div { display: flex; justify-content: space-between; gap: var(--s2); padding: 7px 0; border-bottom: 1px solid #22262d; }
+.accumulator dt { color: var(--muted); }
+.accumulator dd { margin: 0; font-family: var(--font-mono); font-weight: 700; }
+
+/* Live Floor: progress footer. */
+.progress-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s4);
+  padding: var(--s2) var(--s4);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.progress-footer progress { flex: 1 1 200px; height: 12px; accent-color: var(--violet); }
+.progress-footer p { margin: 0; flex-basis: 100%; }
+
+@media (max-width: 1023.98px) {
+  .live-grid { grid-template-columns: minmax(0, 1fr); }
+  .status-card-wide { grid-column: auto; }
+}
+@media (max-width: 719.98px) {
+  .status-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .status-card { border-right: 0; border-bottom: 1px solid var(--border); }
+  .status-card dd { font-size: 17px; }
+  .scene { height: auto; }
+  .scene-label { font-size: 12px; padding: 1px 6px; }
+}
+
+/* Planning in the user sequence (choose targets, review, start); reference material in details. */
+.planning-view > .panel, .planning-view > .start-panel, .planning-view > .staleness-banner { margin: 0 0 var(--s4); }
+.step-panel > h3, .start-panel > h3 { font-size: 20px; }
+.next-run-panel { border-color: var(--accent); }
+.action-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); flex-basis: 100%; }
+.forecast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--s4); }
+.forecast-card { min-width: 0; }
+.details { margin-top: var(--s3); }
+.details > summary { cursor: pointer; font-weight: 600; color: var(--text); padding: var(--s1) 0; }
+.details > summary:focus-visible { outline: 3px solid #7cc4ff; outline-offset: 2px; }
+.planning-details { margin-top: 0; }
+.planning-details > section { padding: var(--s3) var(--s4); }
+.planning-details .details { margin-top: 0; }
+
+/* Completed Run: neutral Line state card. */
+.status-card[data-state="done"] dd { color: var(--muted); }
+
+/* Ghost labels stay inside their own column (one column = 7.5 of 100 scene-width units). */
+.scene { container-type: inline-size; }
+.ghost-label { max-width: 7cqw; overflow: hidden; text-overflow: ellipsis; font-size: 12px; }
+@container (max-width: 640px) { .ghost-label { display: none; } }
+
+/* Legend cartons cut from the carton sprite. */
+.legend-carton { display: inline-block; position: relative; background-repeat: no-repeat; vertical-align: middle; }
+.legend-affected, .legend-correcting { filter: sepia(1) saturate(5) hue-rotate(215deg) brightness(0.85); }
+.legend-correcting { outline: 2px dashed #e3d4ff; outline-offset: 1px; }
+.legend-corrected::after { content: ""; position: absolute; left: 42%; top: 8%; width: 9%; height: 32%; background: #7c52e6; }
+
+/* The legend overlays the scene from this wrapper (static below it on narrow screens). */
+.scene-wrap { position: relative; }
+
+/* ---- Live Floor fits a 1366 x 768 viewport: cards, toolbar, the whole scene, counters, progress. ---- */
+.live-floor { gap: 10px; }
+.live-floor > .view-title { font-size: 22px; }
+.status-cards { grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); }
+.status-card { padding: 6px 12px; }
+.status-card dt { font-size: 13px; }
+.status-card dd { font-size: 16px; white-space: nowrap; }
+.status-card-time, .status-card-wide { grid-column: span 2; }
+.status-card-wide dd { white-space: normal; font-size: 15px; }
+.toolbar-row { padding: 2px 0; }
+/* The scene keeps the artwork's 2:1 proportions; its width follows the height left below the toolbar. */
+.live-grid { grid-template-columns: auto minmax(300px, 1fr); gap: 12px; }
+.live-canvas { width: clamp(420px, calc((100vh - 330px) * 1774 / 887), calc(100vw - 396px)); }
+.accumulator { padding: 12px 14px; font-size: 14px; }
+.accumulator h3 { font-size: 16px; margin-bottom: 4px; }
+.accumulator ul li { padding: 2px 0; line-height: 1.3; }
+.accumulator ul li strong { font-size: 15px; }
+.accumulator dl { margin-top: 6px; }
+.accumulator dl > div { padding: 3px 0; }
+.progress-footer { padding: 4px 14px; gap: 2px 14px; }
+.progress-footer p { font-size: 12px; flex: 1 1 320px; }
+
+/* ---- Results: summary cards, full-width wide sections, readable tables. ---- */
+.results-view > section, .results-view .view-grid > section { min-width: 0; }
+.results-view .wide { grid-column: 1 / -1; }
+.summary-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 0; }
+.summary-card { margin: 0; padding: 10px 14px; background: var(--panel-2); border: 1px solid var(--border); border-radius: var(--radius); }
+.summary-card dt { color: var(--muted); font-size: 14px; }
+.summary-card dd { margin: 2px 0 0; font-size: 22px; font-weight: 700; font-family: var(--font-mono); }
+.summary-card dd.card-note { font-size: 13px; font-weight: 400; font-family: var(--font-sans); color: var(--muted); }
+.summary-card[data-state="warn"] dd:not(.card-note) { color: var(--warn); }
+.figure-list { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; margin: 8px 0 0; }
+.figure-list dd { margin: 0; font-family: var(--font-mono); text-align: right; }
+/* Column headers wrap instead of pushing columns out of view. */
+.table-scroll thead th, .chart-table-scroll thead th { white-space: normal; vertical-align: bottom; }
+.chart-with-table header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+
+/* Breakpoints restated after the rules above. */
+@media (max-width: 1023.98px) {
+  .live-grid { grid-template-columns: minmax(0, 1fr); }
+  .live-canvas { width: auto; }
+}
+@media (max-width: 719.98px) {
+  .status-card-time, .status-card-wide { grid-column: 1 / -1; }
+  .status-card dd { white-space: normal; }
+  .toolbar-sep { display: none; }
+}
+
+/* Completion links inline in the toolbar row (the scene stays in the viewport); ghost labels in wider columns. */
+.run-done-links { display: inline-flex; align-items: center; gap: 12px; margin-left: auto; }
+.run-done-links .btn { min-height: 34px; padding: 4px 12px; }
+.ghost-label { max-width: 8.6cqw; }
+
+/* Results text presentation: the same readable rows, headings and tables used by History.
+   Scoped to Results; values, units, variance and staffing calculations are unchanged. */
+.results-view { min-width: 0; }
+.results-view .view-title { margin-bottom: 14px; }
+.results-run-header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px 16px; margin-bottom: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); }
+.results-run-header p { margin: 0; }
+.results-run-id { font-family: var(--font-mono); font-size: 14px; overflow-wrap: anywhere; }
+.results-run-badge { color: #a8dfbb; background: #15271d; border: 1px solid #355a42; border-radius: 999px; padding: 3px 10px; font-size: 13px; font-weight: 600; }
+.results-run-header .results-labor-note { flex: 1 1 340px; color: var(--muted); font-size: 14px; }
+.results-view > section, .results-view .view-grid > section, .results-view .view-grid > .chart-with-table { padding: 20px; }
+.results-view h3 { font-size: 19px; line-height: 1.35; margin-bottom: 12px; }
+.results-view p { line-height: 1.6; }
+.results-view section > p { max-width: 85ch; font-size: 15px; color: #c5cdd5; }
+.results-view .results-prediction-toggle { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 14px; margin-top: 16px; border: 1px solid var(--border); border-radius: 6px; color: var(--muted); font-size: 14px; }
+.results-prediction-toggle input { accent-color: var(--accent); width: 16px; height: 16px; }
+.results-view .table-scroll, .results-view .chart-table-scroll { border: 1px solid var(--border); border-radius: 6px; margin: 14px 0 20px; }
+.results-view table { width: 100%; font-size: 14px; }
+.results-view table caption { text-align: left; padding: 12px 14px; background: #11161b; color: var(--muted); line-height: 1.45; }
+.results-view table th, .results-view table td { padding: 10px 14px; line-height: 1.5; vertical-align: top; }
+.results-view table thead th { background: #1b2128; color: #cbd4dd; font-weight: 600; }
+.results-view table tbody th { font-weight: 500; color: var(--text); text-align: left; }
+.results-view table td { text-align: right; font-variant-numeric: tabular-nums; }
+.results-view table thead th:not(:first-child) { text-align: right; }
+.results-view table tbody tr:nth-child(even) { background: rgba(255,255,255,.018); }
+.results-view .results-comparison-table td:last-child, .results-view [aria-label="Forecast evaluation"] td:last-child { text-align: left; white-space: normal; font-family: var(--font-sans); min-width: 170px; }
+.results-view .results-comparison-table th:last-child { text-align: left; }
+.results-view [aria-label="Labor and efficiency"] > dl,
+.results-view .staffing-card > dl,
+.results-view .figure-list { display: grid; grid-template-columns: minmax(0, 1fr) minmax(100px, max-content); gap: 0; margin: 16px 0 22px; border-top: 1px solid var(--border); }
+.results-view [aria-label="Labor and efficiency"] > dl > dt,
+.results-view .staffing-card > dl > dt,
+.results-view .figure-list > dt { margin: 0; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--border); color: #cbd3db; font-size: 14px; line-height: 1.55; }
+.results-view [aria-label="Labor and efficiency"] > dl > dd,
+.results-view .staffing-card > dl > dd,
+.results-view .figure-list > dd { display: flex; align-items: center; justify-content: flex-end; max-width: 25ch; margin: 0; padding: 12px 0 12px 14px; border-bottom: 1px solid var(--border); text-align: right; font-family: var(--font-mono); font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1.55; overflow-wrap: normal; }
+.results-view .details > summary { padding: 10px 0; color: #edc47b; }
+.results-view .chart-with-table > header { gap: 10px; margin-bottom: 12px; }
+.results-view .chart-with-table > header h3 { margin: 0; font-size: 17px; }
+.results-view .staffing-constraint { overflow-x: auto; border-left: 3px solid var(--warn); padding: 12px 16px; margin: 16px 0; background: #211c12; }
+@media (max-width: 749.98px) {
+  .results-view > section, .results-view .view-grid > section, .results-view .view-grid > .chart-with-table { padding: 16px; }
+  .results-view [aria-label="Labor and efficiency"] > dl,
+  .results-view .staffing-card > dl,
+  .results-view .figure-list { grid-template-columns: minmax(0, 1fr); }
+  .results-view [aria-label="Labor and efficiency"] > dl > dt,
+  .results-view .staffing-card > dl > dt,
+  .results-view .figure-list > dt { padding: 12px 0 4px; border-bottom: 0; }
+  .results-view [aria-label="Labor and efficiency"] > dl > dd,
+  .results-view .staffing-card > dl > dd,
+  .results-view .figure-list > dd { justify-content: flex-start; max-width: none; padding: 0 0 12px; text-align: left; }
+  .results-view table th, .results-view table td { padding: 9px 12px; }
+}

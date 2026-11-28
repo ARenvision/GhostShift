@@ -1,0 +1,6 @@
+ghostshift-engine-check.json OK (True, True, True)
+ghostshift-persistence-check.json OK (True, True, True)
+ghostshift-forecast-check.json OK (True, True, True)
+ghostshift-frontend-check.json OK (True, True, True)
+ALL_OK
+EXIT=0 

@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "GhostShift engine check",
+      "trigger": "PostFileSave",
+      "matcher": "backend[/\\\\]ghostshift[/\\\\]engine[/\\\\].+\\.py$",
+      "action": {
+        "type": "command",
+        "command": ".venv\\Scripts\\python.exe -m pytest backend/tests/engine backend/tests/lint -q -x"
+      }
+    }
+  ]
+}

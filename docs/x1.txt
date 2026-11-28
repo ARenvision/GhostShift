@@ -1,0 +1,5 @@
+Usage: python -m piptools [OPTIONS] COMMAND [ARGS]...
+Try 'python -m piptools --help' for help.
+
+Error: No such option '--version'.
+EXIT=2 

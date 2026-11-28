@@ -1,0 +1,4 @@
+﻿PYTEST_PROCESSES=2
+10260 .venv\Scripts\python.exe  -m pytest backend/tests/forecast -q -x
+2704 .venv\Scripts\python.exe  -m pytest backend/tests/forecast -q -x
+DONE

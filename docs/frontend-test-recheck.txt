@@ -1,0 +1,15 @@
+CWD=C:\Contests\Ghostshift\frontend  
+
+> ghostshift-frontend@0.0.0 test
+> vitest --run
+
+
+ RUN  v4.1.12 C:/Contests/Ghostshift/frontend
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  08:59:26
+   Duration  4.29s (transform 56ms, setup 0ms, import 117ms, tests 10ms, environment 3.74s)
+
+EXIT=0 

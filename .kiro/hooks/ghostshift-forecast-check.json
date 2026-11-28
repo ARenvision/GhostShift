@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "GhostShift forecast check",
+      "trigger": "PostFileSave",
+      "matcher": "backend[/\\\\]ghostshift[/\\\\]forecast[/\\\\].+\\.py$",
+      "action": {
+        "type": "command",
+        "command": ".venv\\Scripts\\python.exe -m pytest backend/tests/forecast -q -x"
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+
+> ghostshift-frontend@0.0.0 test
+> vitest --run
+
+
+ RUN  v4.1.12 C:/Contests/Ghostshift/frontend
+
+ ❯ src/smoke.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/smoke.test.ts [ src/smoke.test.ts ]
+TypeError: Cannot read properties of undefined (reading 'config')
+ ❯ src/smoke.test.ts:4:1
+      2| import fc from "fast-check";
+      3|
+      4| describe("frontend toolchain smoke", () => {
+       | ^
+      5|   it("runs vitest in jsdom", () => {
+      6|     expect(document.createElement("div").tagName).toBe("DIV");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  19:40:35
+   Duration  1.40s (transform 28ms, setup 0ms, import 0ms, tests 0ms, environment 1.12s)
+
+EXIT=1 

@@ -1,0 +1,29 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.14.6, pytest-9.2.0, pluggy-1.7.0 -- C:\Contests\Ghostshift\.venv\Scripts\python.exe
+hypothesis profile 'default'
+rootdir: C:\Contests\Ghostshift
+configfile: pyproject.toml
+plugins: anyio-4.16.0, hypothesis-6.170.16
+collecting ... collected 18 items
+
+backend/tests/services/test_prop_state_machine.py::TestRunStateMachine::runTest PASSED [  5%]
+backend/tests/services/test_run_lifecycle.py::test_pause_keeps_clock_and_cursor PASSED [ 11%]
+backend/tests/services/test_run_lifecycle.py::test_resume_returns_to_running PASSED [ 16%]
+backend/tests/services/test_run_lifecycle.py::test_cancel_from_running_and_paused[False] PASSED [ 22%]
+backend/tests/services/test_run_lifecycle.py::test_cancel_from_running_and_paused[True] PASSED [ 27%]
+backend/tests/services/test_run_lifecycle.py::test_cancel_frees_slot_and_keeps_timeline PASSED [ 33%]
+backend/tests/services/test_run_lifecycle.py::test_terminal_runs_reject_transitions[resume-cancelled] PASSED [ 38%]
+backend/tests/services/test_run_lifecycle.py::test_terminal_runs_reject_transitions[resume-completed] PASSED [ 44%]
+backend/tests/services/test_run_lifecycle.py::test_terminal_runs_reject_transitions[resume-failed] PASSED [ 50%]
+backend/tests/services/test_run_lifecycle.py::test_terminal_runs_reject_transitions[pause-cancelled] PASSED [ 55%]
+backend/tests/services/test_run_lifecycle.py::test_terminal_runs_reject_transitions[pause-completed] PASSED [ 61%]
+backend/tests/services/test_run_lifecycle.py::test_terminal_runs_reject_transitions[pause-failed] PASSED [ 66%]
+backend/tests/services/test_run_lifecycle.py::test_terminal_runs_reject_transitions[cancel-cancelled] PASSED [ 72%]
+backend/tests/services/test_run_lifecycle.py::test_terminal_runs_reject_transitions[cancel-completed] PASSED [ 77%]
+backend/tests/services/test_run_lifecycle.py::test_terminal_runs_reject_transitions[cancel-failed] PASSED [ 83%]
+backend/tests/services/test_run_lifecycle.py::test_pause_on_planned_is_illegal PASSED [ 88%]
+backend/tests/services/test_run_lifecycle.py::test_unknown_run PASSED    [ 94%]
+backend/tests/services/test_run_lifecycle.py::test_cancel_planned_run_is_allowed PASSED [100%]
+
+============================= 18 passed in 5.05s ==============================
+EXIT=0

@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+[1/1] e2e\smoke.spec.ts:5:1 › chromium renders a static page
+  1 passed (1.0s)
+EXIT=0 

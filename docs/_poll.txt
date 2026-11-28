@@ -1,0 +1,3 @@
+﻿0
+23624 "C:\Contests\Ghostshift\.venv\Scripts\python.exe" -m pytest backend\tests\engine\test_prop_staffing.py -q
+30020 "C:\Contests\Ghostshift\.venv\Scripts\python.exe" -m pytest backend\tests\engine\test_prop_staffing.py -q

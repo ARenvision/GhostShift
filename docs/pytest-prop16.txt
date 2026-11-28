@@ -1,0 +1,16 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.14.6, pytest-9.2.0, pluggy-1.7.0 -- C:\Contests\Ghostshift\.venv\Scripts\python.exe
+hypothesis profile 'default'
+rootdir: C:\Contests\Ghostshift
+configfile: pyproject.toml
+plugins: anyio-4.16.0, hypothesis-6.170.16
+collecting ... collected 5 items
+
+backend/tests/services/test_prop_ordering_commit.py::test_fault_injection_is_all_or_nothing PASSED [ 20%]
+backend/tests/services/test_prop_ordering_commit.py::test_every_fault_point_is_all_or_nothing[T1] PASSED [ 40%]
+backend/tests/services/test_prop_ordering_commit.py::test_every_fault_point_is_all_or_nothing[T2] PASSED [ 60%]
+backend/tests/services/test_prop_ordering_commit.py::test_every_fault_point_is_all_or_nothing[T3] PASSED [ 80%]
+backend/tests/services/test_prop_ordering_commit.py::test_t3_post_commit_summary_read_failure PASSED [100%]
+
+============================= 5 passed in 16.91s ==============================
+EXIT=0

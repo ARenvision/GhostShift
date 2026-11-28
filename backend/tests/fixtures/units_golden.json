@@ -1,0 +1,18 @@
+{
+  "constants": {
+    "TICKS_PER_SECOND": 10,
+    "TICKS_PER_MINUTE": 600,
+    "TICKS_PER_HOUR": 36000,
+    "SHIFT_TICKS": 288000,
+    "SHIFT_SECONDS": 28800,
+    "IDEAL_LINE_TICKS": 240000
+  },
+  "vectors": [
+    {"ticks": 10, "seconds": "1", "minutes": "1/60", "employee_hours": "1/3600"},
+    {"ticks": 600, "seconds": "60", "minutes": "1", "employee_hours": "1/60"},
+    {"ticks": 36000, "seconds": "3600", "minutes": "60", "employee_hours": "1"},
+    {"ticks": 240000, "seconds": "24000", "minutes": "400", "employee_hours": "20/3"},
+    {"ticks": 288000, "seconds": "28800", "minutes": "480", "employee_hours": "8"},
+    {"ticks": 480000, "seconds": "48000", "minutes": "800", "employee_hours": "40/3"}
+  ]
+}
